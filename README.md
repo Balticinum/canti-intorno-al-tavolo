@@ -1,6 +1,8 @@
 # Canti intorno al tavolo
 
-Accordi e testi dei canti che cantiamo a tavola, in una sola pagina (`index.html`) da aprire sul telefono o stampare (2 colonne, 3 fogli A4).
+Accordi e testi dei canti che cantiamo a tavola, in una sola pagina da aprire sul telefono o stampare (2 colonne, 3 fogli A4).
+
+**Apri:** https://balticinum.github.io/canti-intorno-al-tavolo/ — il pulsante in alto a destra mostra il QR code per aprirla su un altro telefono.
 
 1. Ed ho girato
 2. La Teresina
