@@ -8,12 +8,12 @@ Accordi e testi dei canti che cantiamo a tavola, in una sola pagina (`index.html
 4. La lega — solo testo, gli accordi mancano
 5. La Bergera
 6. Maggio di Casal Cermelli
-7. Il valzer del disertore (Fuoco e mitragliatrici) — solo accordi, il testo manca
+7. Il valzer del disertore (Fuoco e mitragliatrici)
 
 ## Da dove vengono
 
 - Testi: dal file del coro «Canti attorno al tavolo – testi» e dai testi del coro nel Drive. Sono canti tradizionali.
-- Accordi: ricavati dagli spartiti del coro; quelli del Valzer del disertore dallo spartito dell'orchestrina.
+- Accordi: ricavati dagli spartiti del coro; il Valzer del disertore (testo e accordi) dallo spartito BalTicinum.
 
 ## Come si modifica
 

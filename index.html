@@ -45,13 +45,11 @@ h1{font:700 clamp(32px,6vw,48px)/1.05 "Barlow Condensed",sans-serif;letter-spaci
 .bar>span{flex:1 1 0;min-width:auto}
 .c.vo{border-top:1.5px solid var(--rule);padding-top:15px}
 .c.vo[data-v]::before{content:attr(data-v);position:absolute;top:1px;left:5px;font:600 13px/1 Barlow,sans-serif}
-.note{margin:10px 0 0;font-size:14px;color:var(--soft)}
 .lyr{margin:18px 0 0;border-top:1px solid var(--hair);padding-top:14px}
 .lyr p{margin:0 0 14px;white-space:pre-line}
 .lyr p:last-child{margin-bottom:0}
 .lyr .rit{padding-left:14px;border-left:3px solid var(--red);font-weight:600}
 .lyr .rit::before{content:"Rit.";display:block;font:700 14px/1.4 "Barlow Condensed",sans-serif;color:var(--red);letter-spacing:.02em}
-.lyr .none{color:var(--soft);font-style:italic}
 @media(max-width:600px){.c{font-size:21px;padding:2px 4px}.card{padding:14px 12px 18px}.meta{margin-left:0;width:100%}}
 @media print{
   :root{color-scheme:light}
@@ -70,8 +68,7 @@ h1{font:700 clamp(32px,6vw,48px)/1.05 "Barlow Condensed",sans-serif;letter-spaci
   .c{min-height:28px;font-size:17px}
   .c.vo{padding-top:11px}
   .row+.row{margin-top:3px}
-  .note{font-size:10.5px;margin-top:5px}
-  .lyr{margin-top:8px;padding-top:6px}
+    .lyr{margin-top:8px;padding-top:6px}
   .lyr p{margin-bottom:7px}
   .lyr .rit{padding-left:8px;border-left-width:2px}
   .lyr .rit::before{font-size:11px}
@@ -93,7 +90,6 @@ h1{font:700 clamp(32px,6vw,48px)/1.05 "Barlow Condensed",sans-serif;letter-spaci
 const songs=[
  {title:"Ed ho girato",meta:"Sol maggiore · 4/4 polka",
   parts:[{l:"",rows:[["G","Am","D","G"],["G","Am","D","G"]]}],
-  note:"Lo stesso giro per ogni strofa.",
   lyrics:`Ed ho girato tutta l’Italia
 ed il Piemonte e la Lombardia
 ed un’amante come la mia
@@ -148,7 +144,6 @@ mentre sbuccia le patate col coltello
 > Vieni mia bella vieni qua…`},
  {title:"Se Chanto",meta:"Sol maggiore · 3/4",
   parts:[{l:"",rows:[["G","","","D"],["Am","G","D","G"]]}],
-  note:"Canto occitano. Lo stesso giro per strofe e ritornello.",
   lyrics:`Devàn de ma fenestro
 ià ün auzelùn,
 tuto la nuèc cianto,
@@ -174,7 +169,6 @@ mes amur un sun.
 > Se cianto, che ciante…`},
  {title:"La lega",meta:"Canto di lavoro",
   parts:[],
-  note:"Non ho gli accordi: nel Drive c’è solo il testo.",
   lyrics:`Sebben che siamo donne,
 paura non abbiamo,
 per amor dei nostri figli,
@@ -210,7 +204,6 @@ e noialtri socialisti vogliamo la libertà.`},
  {title:"La Bergera",meta:"Do maggiore · 2/2",
   parts:[{l:"A",rows:[["C","","G","C"]]},
          {l:"B",rows:[["C","Dm","G","C"],{c:["Am","Dm","G","C"],v:[3,"1."]},{c:[null,null,"C",""],v:[2,"2."]}]}],
-  note:"Tradizionale piemontese.",
   lyrics:`A l’ombreta d’un bisson bela bergera l’è ndurmia (×2)
 Vien da li passè tres joli fransè
 ch’a l’an die bela bergera voi l’eve la freu (×2)
@@ -230,7 +223,6 @@ a la pià la bela bergera l’à fala dansè (×2)`},
   parts:[{l:"Strofa",rows:[["G","D G","G","D G"]]},
          {l:"Rit.",rows:[["G","","G C","D G"],["G C","D G","G C","D G"],["G","D G","G","D G"]]},
          {l:"Strum.",rows:[["G","D G","G","D G"]]}],
-  note:"Strofa, ritornello, strumentale (×2); la seconda strofa con il ritornello chiude.",
   lyrics:`Entroma ant’is palasi
 che l’è csì bel antrè
 aj dijoma a la padrona
@@ -249,12 +241,37 @@ ch’l’ la vesta bianca
 e l’ scarpi d’ marochii
 
 > Magg magg magg turnirà la fin di mag…`},
- {title:"Il valzer del disertore",meta:"La minore · 3/4",
+ {title:"Il valzer del disertore",meta:"La minore · 3/4 · ABABCCABCCB-B1",
   parts:[{l:"A",rows:[["Am","","",""],["","","A7",""],["Dm","","Am",""],["E7","","Am",""]]},
          {l:"B",rows:[["Am","","E",""],["E7","","Am",""],["F","","E7",""],["Am","","",""]]},
-         {l:"C",rows:[["Am","","",""],["C","D","Am",""],["F","G","Am",""],["G","Em","Am",""]]}],
-  note:"Detto anche «Fuoco e mitragliatrici». Accordi dallo spartito dell’orchestrina.",
-  lyrics:null}
+         {l:"C",rows:[["Am","","",""],["C","D","Am",""],["F","G","Am",""],["G","Em","Am",""]]},
+         {l:"B1",rows:[["Am","","E/G♯",""],["G","","D/F♯",""],["F","","E7",""],["Am","",null,null]]}],
+  lyrics:`O monte San Michele,
+bagnato di sangue italiano,
+tentato più volte, ma invano
+Gorizia pigliar.
+
+Da Monte Nero a Monte Cappuccio,
+fino all’altura di Doberdò.
+Un reggimento più volte distrutto,
+al fine indietro nessuno tornò.
+
+> Fuoco e mitragliatrici,
+si sente il cannone che spara,
+per conquistar la trincea
+Savoia, si va!
+
+Non ne parliamo di questa guerra
+che sarà lunga un’eternità,
+per conquistare un palmo di terra,
+quanti fratelli son morti di già.
+
+> Fuoco e mitragliatrici…
+
+Trincea dei razzi, maledizione,
+quanti fratelli son morti lassù,
+finirà dunque sta flagellazione,
+di questa guerra non se ne parli più.`}
 ];
 
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
@@ -271,14 +288,13 @@ const rowHtml=r=>{
   }).join("");
   return `<div class="row" style="grid-template-columns:repeat(${cells.length},minmax(0,1fr))">${html}</div>`;
 };
-const lyrHtml=t=>t?t.split(/\n\s*\n/).map(st=>st.startsWith("> ")?`<p class="rit">${esc(st.slice(2))}</p>`:`<p>${esc(st)}</p>`).join(""):'<p class="none">Testo non disponibile: nei miei file c’è solo lo spartito senza parole.</p>';
+const lyrHtml=t=>t.split(/\n\s*\n/).map(st=>st.startsWith("> ")?`<p class="rit">${esc(st.slice(2))}</p>`:`<p>${esc(st)}</p>`).join("");
 
 document.getElementById("set").innerHTML=songs.map((s,i)=>`<li><a href="#s${i+1}"><b>${i+1}</b>${esc(s.title)}</a></li>`).join("");
 document.getElementById("songs").innerHTML=songs.map((s,i)=>`<article class="card" id="s${i+1}">
   <div class="head"><span class="num">${i+1}</span><h2>${esc(s.title)}</h2><span class="meta">${esc(s.meta)}</span></div>
   ${s.parts.length?`<div class="parts">${s.parts.map(p=>`<div class="part"><div class="lab">${esc(p.l)}</div><div class="grid">${p.rows.map(rowHtml).join("")}</div></div>`).join("")}</div>`:""}
-  ${s.note?`<p class="note">${esc(s.note)}</p>`:""}
-  <div class="lyr">${lyrHtml(s.lyrics)}</div>
+    <div class="lyr">${lyrHtml(s.lyrics)}</div>
 </article>`).join("");
 </script>
 </body>
