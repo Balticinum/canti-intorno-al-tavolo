@@ -24,3 +24,7 @@ Tutto è nell'array `songs` dentro `index.html`:
 - una casella = una battuta; `""` = l'accordo prosegue; `"F G"` = due accordi nella stessa battuta (si dividono la casella); `null` = niente battuta;
 - una riga `{c:[...], v:[3,"1."]}` mette la prima/seconda volta dalla casella 3;
 - nel testo le strofe sono separate da una riga vuota; una strofa che comincia con `> ` è il ritornello.
+
+## Icona
+
+L'icona dell'app (quando la aggiungi alla schermata Home) richiama il logo Balticinum: `icone/sorgente.html` è il disegno, da cui escono i PNG in `icone/`.

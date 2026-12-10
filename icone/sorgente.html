@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html><head><meta charset="utf-8">
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@800&display=block" rel="stylesheet">
+<style>
+html,body{margin:0;background:#000}
+svg{display:block;width:100vw;height:100vh}
+text{font-family:"Barlow Condensed",sans-serif;font-weight:800;fill:#fff}
+</style></head>
+<body>
+<!-- ?safe = maskable: everything inside the 80% safe circle, no outer ring -->
+<svg viewBox="0 0 512 512" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <!-- one splash: three drops fanning out, like the Balticinum logo -->
+    <g id="splash">
+      <ellipse cx="0" cy="-34" rx="8" ry="21" transform="rotate(-38)"/>
+      <ellipse cx="0" cy="-36" rx="9" ry="23" transform="rotate(8)"/>
+      <ellipse cx="0" cy="-32" rx="8" ry="19" transform="rotate(52)"/>
+    </g>
+    <!-- eighth note, in place of the logo's footprints -->
+    <g id="note">
+      <ellipse cx="0" cy="0" rx="13" ry="10" transform="rotate(-22)"/>
+      <rect x="9" y="-52" width="5.5" height="52"/>
+      <path d="M14.5-52c4 10 20 15 17 33-2-10-9-14-17-16z"/>
+    </g>
+  </defs>
+  <rect width="512" height="512" fill="#000"/>
+  <g id="art">
+    <circle id="ring" cx="256" cy="256" r="232" fill="none" stroke="#fff" stroke-width="7"/>
+    <g fill="#fff">
+      <use href="#note" transform="translate(100 186) scale(1)"/>
+      <use href="#note" transform="translate(412 186) scale(-1 1)"/>
+      <use href="#splash" transform="translate(116 268) rotate(-90) scale(1.1)"/>
+      <use href="#splash" transform="translate(396 268) rotate(90) scale(1.1)"/>
+    </g>
+    <text x="256" y="300" text-anchor="middle" font-size="210" textLength="236" lengthAdjust="spacingAndGlyphs">CANTI</text>
+    <text x="256" y="388" text-anchor="middle" font-size="88" textLength="300" lengthAdjust="spacingAndGlyphs">AL TAVOLO</text>
+    <rect x="186" y="408" width="140" height="9" rx="4.5" fill="#c8102e"/>
+  </g>
+</svg>
+<script>
+if(location.search.includes("safe")){document.getElementById("ring").remove();document.getElementById("art").setAttribute("transform","translate(256 256) scale(.8) translate(-256 -256)")}
+</script>
+</body></html>
