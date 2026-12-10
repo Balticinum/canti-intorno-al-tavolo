@@ -27,4 +27,4 @@ Tutto è nell'array `songs` dentro `index.html`:
 
 ## Icona
 
-L'icona dell'app (quando la aggiungi alla schermata Home) richiama il logo Balticinum: `icone/sorgente.html` è il disegno, da cui escono i PNG in `icone/`.
+L'icona dell'app (quando la aggiungi alla schermata Home) è il logo Balticinum con sopra il timbro giallo «CANTI»: `icone/sorgente.html` è il disegno, da cui escono i PNG in `icone/`.
