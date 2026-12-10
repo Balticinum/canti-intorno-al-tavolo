@@ -1,0 +1,24 @@
+# Canti intorno al tavolo
+
+Accordi e testi dei canti che cantiamo a tavola, in una sola pagina (`index.html`) da aprire sul telefono o stampare (2 colonne, 3 fogli A4).
+
+1. Ed ho girato
+2. La Teresina
+3. Se Chanto
+4. La lega — solo testo, gli accordi mancano
+5. La Bergera
+6. Maggio di Casal Cermelli
+7. Il valzer del disertore (Fuoco e mitragliatrici) — solo accordi, il testo manca
+
+## Da dove vengono
+
+- Testi: dal file del coro «Canti attorno al tavolo – testi» e dai testi del coro nel Drive. Sono canti tradizionali.
+- Accordi: ricavati dagli spartiti del coro; quelli del Valzer del disertore dallo spartito dell'orchestrina.
+
+## Come si modifica
+
+Tutto è nell'array `songs` dentro `index.html`:
+
+- una casella = una battuta; `""` = l'accordo prosegue; `"F G"` = due accordi nella stessa battuta (si dividono la casella); `null` = niente battuta;
+- una riga `{c:[...], v:[3,"1."]}` mette la prima/seconda volta dalla casella 3;
+- nel testo le strofe sono separate da una riga vuota; una strofa che comincia con `> ` è il ritornello.

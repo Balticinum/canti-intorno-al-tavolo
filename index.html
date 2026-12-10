@@ -1,0 +1,285 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Canti intorno al tavolo</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&family=Barlow:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE everyday, a songbook passed around the table
+   IDEA the same hand-ruled chord grid as the set list, then the words to sing
+   PICTURE the words, big enough to read from a phone on the table; the grid is the quick reminder above them
+   COLOUR paper white, ink black, one red for numbers, part letters and choruses; night = black paper, chalk ink
+   TYPE Barlow Condensed for chords and titles, Barlow for the words
+   LAYOUT one song after another in a single readable column; on paper two columns, a song never split */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#111214);--card:light-dark(#ffffff,#18191c);--ink:light-dark(#141414,#ecebe6);--soft:light-dark(#6b6b6b,#9a9a96);--rule:light-dark(#1d1d1d,#d9d8d2);--hair:light-dark(#d6d6d6,#3a3b3f);--red:light-dark(#c8102e,#ff5a6e)}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:17px/1.5 Barlow,system-ui,sans-serif;overflow-x:clip}
+.wrap{max-width:760px;margin:0 auto;padding:clamp(20px,3vw,40px) max(4vw,16px) 48px}
+h1{font:700 clamp(32px,6vw,48px)/1.05 "Barlow Condensed",sans-serif;letter-spacing:-.01em;margin:0 0 6px;text-wrap:balance}
+.sub{color:var(--soft);margin:0 0 18px;font-size:15px}
+.set{list-style:none;margin:0 0 26px;padding:0;display:flex;flex-wrap:wrap;gap:6px}
+.set li{font:500 16px/1 "Barlow Condensed",sans-serif;border:1px solid var(--rule);border-radius:4px;white-space:nowrap}
+.set a{display:block;padding:8px 9px;color:inherit;text-decoration:none}
+.set b{color:var(--red);font-weight:700;margin-right:5px}
+.card{background:var(--card);border:1.5px solid var(--rule);border-radius:6px;padding:16px 18px 20px;margin:0 0 20px;break-inside:avoid;scroll-margin-top:12px}
+.head{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap}
+.num{font:700 26px/1 "Barlow Condensed",sans-serif;color:var(--red)}
+.card h2{font:700 30px/1.05 "Barlow Condensed",sans-serif;margin:0;letter-spacing:-.01em}
+.meta{margin-left:auto;font:600 15px/1 "Barlow Condensed",sans-serif;color:var(--soft);white-space:nowrap}
+/* labels in one column so every grid of a song starts at the same place */
+.parts{display:grid;grid-template-columns:auto 1fr;gap:12px 8px;margin-top:14px}
+.part{display:contents}
+.lab{font:700 18px/1 "Barlow Condensed",sans-serif;color:var(--red);min-width:16px;padding-top:11px;white-space:nowrap}
+.grid{flex:1}
+.row{display:grid}
+.row+.row{margin-top:6px}
+.c{min-height:42px;display:flex;flex-direction:column;justify-content:center;padding:2px 6px;font:600 23px/1.1 "Barlow Condensed",sans-serif;white-space:nowrap;border-left:1px solid var(--rule);position:relative}
+.c.bl{border-left-width:2px}
+.c.br{border-right:2px solid var(--rule)}
+.c.nul{border:0}
+/* several chords in one bar share it evenly, each starting at its own slot */
+.bar{display:flex;gap:.25em}
+.bar>span{flex:1 1 0;min-width:auto}
+.c.vo{border-top:1.5px solid var(--rule);padding-top:15px}
+.c.vo[data-v]::before{content:attr(data-v);position:absolute;top:1px;left:5px;font:600 13px/1 Barlow,sans-serif}
+.note{margin:10px 0 0;font-size:14px;color:var(--soft)}
+.lyr{margin:18px 0 0;border-top:1px solid var(--hair);padding-top:14px}
+.lyr p{margin:0 0 14px;white-space:pre-line}
+.lyr p:last-child{margin-bottom:0}
+.lyr .rit{padding-left:14px;border-left:3px solid var(--red);font-weight:600}
+.lyr .rit::before{content:"Rit.";display:block;font:700 14px/1.4 "Barlow Condensed",sans-serif;color:var(--red);letter-spacing:.02em}
+.lyr .none{color:var(--soft);font-style:italic}
+@media(max-width:600px){.c{font-size:21px;padding:2px 4px}.card{padding:14px 12px 18px}.meta{margin-left:0;width:100%}}
+@media print{
+  :root{color-scheme:light}
+  body{background:#fff;color:#000;font-size:12.5px;line-height:1.35}
+  .wrap{padding:0;max-width:none}
+  h1{font-size:28px}
+  .sub{margin-bottom:8px;font-size:11px}
+  .set{display:none}
+  .songs{column-count:2;column-gap:12px}
+  .card{display:block;margin:0 0 12px;border-width:1px;padding:8px 10px 10px}
+  .num{font-size:20px}
+  .card h2{font-size:22px}
+  .meta{font-size:12px}
+  .parts{margin-top:8px;gap:6px 6px}
+  .lab{font-size:15px;padding-top:6px}
+  .c{min-height:28px;font-size:17px}
+  .c.vo{padding-top:11px}
+  .row+.row{margin-top:3px}
+  .note{font-size:10.5px;margin-top:5px}
+  .lyr{margin-top:8px;padding-top:6px}
+  .lyr p{margin-bottom:7px}
+  .lyr .rit{padding-left:8px;border-left-width:2px}
+  .lyr .rit::before{font-size:11px}
+  @page{size:A4;margin:10mm}
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>Canti intorno al tavolo</h1>
+  <p class="sub">Una casella = una battuta, casella vuota = l'accordo prosegue. Sotto, il testo; il ritornello è segnato in rosso.</p>
+  <ol class="set" id="set"></ol>
+  <div class="songs" id="songs"></div>
+</div>
+<script>
+// a cell is "" (chord continues), "Am" or "F G" (chords in the same bar) or null (no bar)
+// a row is an array of cells, or {c:[cells], v:[first volta cell, "1."]}
+// lyrics: stanzas split by a blank line; a stanza starting with "> " is the chorus
+const songs=[
+ {title:"Ed ho girato",meta:"Sol maggiore · 4/4 polka",
+  parts:[{l:"",rows:[["G","Am","D","G"],["G","Am","D","G"]]}],
+  note:"Lo stesso giro per ogni strofa.",
+  lyrics:`Ed ho girato tutta l’Italia
+ed il Piemonte e la Lombardia
+ed un’amante come la mia
+sarà difficile da ritrovar.
+
+O secondino fammi la grazia
+portami inchiostro e carta e penna
+che voglio scrivere alla mia bella
+che la mi venga a ritrovar.
+
+O se tu fossi una reginella
+io ti faria incoronare
+ma tu sei nata contadinella
+e vai nei campi a lavorar.
+
+E io nei campi io non ci vado
+perché c’è il sole che mi fa male
+fammi vedere le tue manine
+ma come fanno a lavorar.`},
+ {title:"La Teresina",meta:"Sol maggiore · 4/4 polka",
+  parts:[{l:"Strofa",rows:[["G","","","D"],["","","","G"]]},
+         {l:"Rit.",rows:[["G","","","D"],["","","","G"]]}],
+  lyrics:`Sono stato per trovar la Teresina
+e mi ha detto che io ritorni domattina
+Teresina sei crudele in fede mia
+se non cambi morirò di gelosia
+
+> Vieni mia bella vieni qua
+Teresina non mi fare più penar
+non me ne andrò da te
+se non vieni a dare un bacio al tuo bebè
+
+Piano piano di soppiatto giù in cantina
+ho seguito ieri sera Teresina
+e nel mentre sotto al tino avea la brocca
+gli ho stampato un bel bacione sulla bocca
+
+> Vieni mia bella vieni qua…
+
+Chiuse gli occhi e mi sorrise Teresina
+e dal pugno si lasciò scappar la spina
+mentre il vino tutto andava alla malora
+me lo disse sorridendo: «bacia ancora»
+
+> Vieni mia bella vieni qua…
+
+Suda e arranca curva in sella per la china
+benché cuoca la mia cara Teresina
+canta e ride, ride e canta lo stornello
+mentre sbuccia le patate col coltello
+
+> Vieni mia bella vieni qua…`},
+ {title:"Se Chanto",meta:"Sol maggiore · 3/4",
+  parts:[{l:"",rows:[["G","","","D"],["Am","G","D","G"]]}],
+  note:"Canto occitano. Lo stesso giro per strofe e ritornello.",
+  lyrics:`Devàn de ma fenestro
+ià ün auzelùn,
+tuto la nuèc cianto,
+cianto sa ciansùn.
+
+> Se cianto, che ciante,
+cianto pa per iù,
+cianto per ma mìo
+ch’es da luèn de iù.
+
+Achèlos muntagnos
+che tan autos sun
+m’empaciùn de veire
+mes amur un sun.
+
+> Se cianto, che ciante…
+
+Baisà-vus muntagnos,
+planos levà-vus
+perché posche veire
+mes amur un sun.
+
+> Se cianto, che ciante…`},
+ {title:"La lega",meta:"Canto di lavoro",
+  parts:[],
+  note:"Non ho gli accordi: nel Drive c’è solo il testo.",
+  lyrics:`Sebben che siamo donne,
+paura non abbiamo,
+per amor dei nostri figli,
+in lega ci mettiamo.
+
+> A oilì oilì oilà e la lega la crescerà
+e noialtri socialisti, vogliamo la libertà.
+
+E la libertà non vien
+perché non c’è l’unione,
+crumiri col padrone
+son tutti da ammazzar.
+
+> A oilì oilì oilà…
+
+Sebben che siamo donne,
+paura non abbiamo,
+abbiamo delle belle buone lingue
+e ben ci difendiamo.
+
+> A oilì oilì oilà…
+
+E voialtri signoroni
+che ci avete tanto orgoglio,
+abbassate la superbia
+e aprite il portafoglio.
+
+> A oilì oilì oilà e la lega la crescerà
+e noialtri lavoratori
+che voroma vess pagà
+a oilì oilì olià e la lega la crescerà
+e noialtri socialisti vogliamo la libertà.`},
+ {title:"La Bergera",meta:"Do maggiore · 2/2",
+  parts:[{l:"A",rows:[["C","","G","C"]]},
+         {l:"B",rows:[["C","Dm","G","C"],{c:["Am","Dm","G","C"],v:[3,"1."]},{c:[null,null,"C",""],v:[2,"2."]}]}],
+  note:"Tradizionale piemontese.",
+  lyrics:`A l’ombreta d’un bisson bela bergera l’è ndurmia (×2)
+Vien da li passè tres joli fransè
+ch’a l’an die bela bergera voi l’eve la freu (×2)
+
+E se voi l’eve la freu faruma fe na covertura (×2)
+Con al me mantel ch’a l’è così bel
+faroma fè na covertura passerà la freu (×2)
+
+La bergera a l’à respondu gentil galant fè voster viagi (×2)
+E laseme stè con al me bergè
+che al son de la soa viola mi farà dansè (×2)
+
+El bergè sentend loli l’è sautà fora da la baraca (×2)
+Con la viola an man s’è butà sonè
+a la pià la bela bergera l’à fala dansè (×2)`},
+ {title:"Maggio di Casal Cermelli",meta:"Sol maggiore · 4/4 polka",
+  parts:[{l:"Strofa",rows:[["G","D G","G","D G"]]},
+         {l:"Rit.",rows:[["G","","G C","D G"],["G C","D G","G C","D G"],["G","D G","G","D G"]]},
+         {l:"Strum.",rows:[["G","D G","G","D G"]]}],
+  note:"Strofa, ritornello, strumentale (×2); la seconda strofa con il ritornello chiude.",
+  lyrics:`Entroma ant’is palasi
+che l’è csì bel antrè
+aj dijoma a la padrona
+ch’an lassa’n po’ cantè
+
+> Magg magg magg turnirà la fin di mag
+io sono maggio e sono il più bello
+fiorellin d’amor che porto sul cappello
+uccellin d’amor che canta sulla rama
+siora padrona, padrona dir pulè
+ch’am daga j’ovi freschi e i lendi ai lassa stè
+
+Chi ch’l’è sta bela fia
+ansima dl’arborìj
+ch’l’ la vesta bianca
+e l’ scarpi d’ marochii
+
+> Magg magg magg turnirà la fin di mag…`},
+ {title:"Il valzer del disertore",meta:"La minore · 3/4",
+  parts:[{l:"A",rows:[["Am","","",""],["","","A7",""],["Dm","","Am",""],["E7","","Am",""]]},
+         {l:"B",rows:[["Am","","E",""],["E7","","Am",""],["F","","E7",""],["Am","","",""]]},
+         {l:"C",rows:[["Am","","",""],["C","D","Am",""],["F","G","Am",""],["G","Em","Am",""]]}],
+  note:"Detto anche «Fuoco e mitragliatrici». Accordi dallo spartito dell’orchestrina.",
+  lyrics:null}
+];
+
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const chords=t=>{const w=String(t).trim().split(/\s+/);return w.length<2?esc(t):`<span class="bar">${w.map(x=>`<span>${esc(x)}</span>`).join("")}</span>`};
+const rowHtml=r=>{
+  const cells=Array.isArray(r)?r:r.c, v=Array.isArray(r)?null:r.v;
+  const html=cells.map((c,i)=>{
+    if(c===null)return '<div class="c nul"></div>';
+    const cls=["c"];let attr="";
+    if(i===0||cells[i-1]===null)cls.push("bl");
+    if(i===cells.length-1||cells[i+1]===null)cls.push("br");
+    if(v&&i>=v[0]){cls.push("vo");if(i===v[0])attr=` data-v="${esc(v[1])}"`}
+    return `<div class="${cls.join(" ")}"${attr}>${chords(c)}</div>`;
+  }).join("");
+  return `<div class="row" style="grid-template-columns:repeat(${cells.length},minmax(0,1fr))">${html}</div>`;
+};
+const lyrHtml=t=>t?t.split(/\n\s*\n/).map(st=>st.startsWith("> ")?`<p class="rit">${esc(st.slice(2))}</p>`:`<p>${esc(st)}</p>`).join(""):'<p class="none">Testo non disponibile: nei miei file c’è solo lo spartito senza parole.</p>';
+
+document.getElementById("set").innerHTML=songs.map((s,i)=>`<li><a href="#s${i+1}"><b>${i+1}</b>${esc(s.title)}</a></li>`).join("");
+document.getElementById("songs").innerHTML=songs.map((s,i)=>`<article class="card" id="s${i+1}">
+  <div class="head"><span class="num">${i+1}</span><h2>${esc(s.title)}</h2><span class="meta">${esc(s.meta)}</span></div>
+  ${s.parts.length?`<div class="parts">${s.parts.map(p=>`<div class="part"><div class="lab">${esc(p.l)}</div><div class="grid">${p.rows.map(rowHtml).join("")}</div></div>`).join("")}</div>`:""}
+  ${s.note?`<p class="note">${esc(s.note)}</p>`:""}
+  <div class="lyr">${lyrHtml(s.lyrics)}</div>
+</article>`).join("");
+</script>
+</body>
+</html>
